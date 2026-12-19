@@ -1,0 +1,104 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Lirin111/LirinsWorkshop/main/catalog/workshop.schema.json",
+  "schemaVersion": 1,
+  "id": "hades2-blind-accessibility",
+  "name": "Hades II Blind Accessibility",
+  "gameName": "Hades II",
+  "repo": "Hades2BlindAccessibility",
+  "extraRepos": [
+    "Hades2TolkCompatability"
+  ],
+  "description": {
+    "en": "Makes Hades II playable for blind players with screen reader speech. Installed from Thunderstore together with Hell2Modding and the modules it needs.",
+    "pl": "Sprawia, że Hades II jest grywalny dla osób niewidomych dzięki mowie czytnika ekranu. Instalowany z Thunderstore razem z Hell2Modding i potrzebnymi modułami.",
+    "fr": "Rend Hades II jouable pour les joueurs aveugles grâce à la synthèse vocale du lecteur d'écran. Installé depuis Thunderstore avec Hell2Modding et les modules nécessaires.",
+    "zh-Hant": "透過螢幕閱讀器語音讓全盲玩家能遊玩《黑帝斯 II》。會從 Thunderstore 安裝，並一併安裝 Hell2Modding 及所需模組。"
+  },
+  "stores": {
+    "steam": [
+      "1145350"
+    ],
+    "gog": [],
+    "epic": [
+      "07c634c7291a49b5b2455e14b9a83950"
+    ]
+  },
+  "gameCheck": {
+    "anyOf": [
+      [
+        "Ship/Hades2.exe"
+      ]
+    ]
+  },
+  "gameExe": "Ship/Hades2.exe",
+  "source": "thunderstore",
+  "install": {
+    "type": "thunderstore",
+    "targetFolder": "Ship",
+    "thunderstore": {
+      "community": "hades-ii",
+      "namespace": "Lirin",
+      "name": "Blind_Accessibility",
+      "pluginsFolder": "ReturnOfModding/plugins",
+      "loaderPackages": [
+        {
+          "fullName": "Hell2Modding-Hell2Modding",
+          "files": [
+            {
+              "from": "ReturnOfModdingPack/d3d12.dll",
+              "to": "d3d12.dll"
+            }
+          ]
+        }
+      ],
+      "appFiles": [
+        {
+          "from": "nvdaControllerClient64.dll",
+          "to": "nvdaControllerClient64.dll"
+        },
+        {
+          "from": "SAAPI64.dll",
+          "to": "SAAPI64.dll"
+        }
+      ],
+      "writeFiles": [
+        {
+          "path": "ReturnOfModdingFirstEnabledReason.txt",
+          "content": "6"
+        }
+      ],
+      "generatedFolders": [
+        "ReturnOfModding"
+      ]
+    }
+  },
+  "installedCheck": {
+    "files": [
+      "Ship/ReturnOfModding/plugins/Lirin-Blind_Accessibility/manifest.json",
+      "Ship/d3d12.dll"
+    ],
+    "versionFile": {
+      "path": "Ship/ReturnOfModding/plugins/Lirin-Blind_Accessibility/manifest.json",
+      "regex": "\"version_number\"\\s*:\\s*\"(?<v>[^\"]+)\""
+    },
+    "activeChecks": [
+      {
+        "file": "Ship/ReturnOfModdingFirstEnabledReason.txt",
+        "equalsText": "6"
+      }
+    ]
+  },
+  "keepOnUpdate": [
+    "Ship/ReturnOfModding/config/**"
+  ],
+  "processNames": [
+    "Hades2"
+  ],
+  "notes": {
+    "en": "Start Hades II from Steam or Epic as usual. If you also use r2modman for Hades II, it can replace these files when it starts the game; use only one of the two.",
+    "pl": "Uruchamiaj Hades II jak zwykle ze Steama lub Epic. Jeśli używasz też r2modmana do Hades II, może on podmienić te pliki przy uruchamianiu gry; używaj tylko jednego z tych dwóch sposobów.",
+    "fr": "Lancez Hades II depuis Steam ou Epic comme d'habitude. Si vous utilisez aussi r2modman pour Hades II, il peut remplacer ces fichiers au lancement du jeu ; n'utilisez qu'une seule des deux méthodes.",
+    "zh-Hant": "請照常從 Steam 或 Epic 啟動《黑帝斯 II》。如果你也用 r2modman 管理《黑帝斯 II》，它啟動遊戲時可能會替換這些檔案；兩者請只用一種。"
+  },
+  "readme": "https://thunderstore.io/c/hades-ii/p/Lirin/Blind_Accessibility/"
+}
